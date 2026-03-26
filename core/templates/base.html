@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'base.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header>
+        <div class="logo">Treina<span>E</span></div>
+        <div class="user-info">
+            <span class="user-name">Olá, <strong>João Silva</strong></span>
+            <div class="avatar">JS</div>
+        </div>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <div class="footer-logo">Treina<span>E</span></div>
+        <span class="footer-copy">© 2026 TreinaE. Todos os direitos reservados.</span>
+        <div class="footer-links">
+            <a href="https://www.linkedin.com/in/wescleyviana/" target="_blank">Suporte</a>
+            <a href="https://www.linkedin.com/in/wescleyviana/" target="_blank">Política de Privacidade</a>
+            <a href="https://www.linkedin.com/in/wescleyviana/" target="_blank">Termos de Uso</a>
+        </div>
+    </footer>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

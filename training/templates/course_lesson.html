@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}TreinaE — {{ lesson.title }}{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/course_lesson.css' %}"/>
+{% endblock %}
+
+{% block content %}
+<div class="layout">
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- BREADCRUMB -->
+    <div class="lesson-breadcrumb">
+      <a class="back-link" href="{% url 'course_detail_view' lesson.topic.course.pk %}">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Voltar
+      </a>
+      <span class="header-sep">›</span>
+      <span class="course-name">{{ lesson.topic.course.title }}</span>
+    </div>
+
+    <!-- PLAYER -->
+    <div class="player-wrap">
+      {% if lesson.video_url %}
+        <iframe
+          id="videoPlayer"
+          src="{{ lesson.video_url }}"
+          allowfullscreen
+          allow="autoplay"
+          frameborder="0">
+        </iframe>
+      {% else %}
+        <div class="player-placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Nenhum vídeo disponível para esta aula.</span>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- LESSON INFO -->
+    <div class="lesson-info">
+      <div class="lesson-title">{{ lesson.title }}</div>
+      <div class="lesson-meta">
+        <span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          {{ lesson.topic.title }}
+        </span>
+        <span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Aula {{ lesson.order }}
+        </span>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <div class="lesson-nav">
+      {% if prev_lesson %}
+        <a class="nav-btn" href="{% url 'lesson_detail' prev_lesson.pk %}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Aula anterior
+        </a>
+      {% else %}
+        <button class="nav-btn" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Aula anterior
+        </button>
+      {% endif %}
+
+      {% if next_lesson %}
+        <a class="nav-btn primary" id="btnNext" href="{% url 'lesson_detail' next_lesson.pk %}" data-next-url="{% url 'lesson_detail' next_lesson.pk %}">
+          Próxima aula
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      {% else %}
+        <button class="nav-btn primary" disabled>
+          Próxima aula
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      {% endif %}
+    </div>
+
+    <!-- ATTACHMENTS -->
+    {% if lesson.attachments.exists %}
+    <div class="attachments">
+      <div class="section-label">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        Materiais de apoio
+      </div>
+      <div class="attach-list">
+        {% for attachment in lesson.attachments.all %}
+          <a class="attach-item" href="{{ attachment.url }}" target="_blank" rel="noopener">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            {{ attachment.name }}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">Conteúdo do curso</div>
+    {% for topic in lesson.topic.course.topics.all %}
+      <div class="topic {% if topic == lesson.topic %}open{% endif %}">
+        <div class="topic-header" onclick="toggleTopic(this)">
+          <div class="topic-left">
+            <div class="topic-idx">{{ forloop.counter }}</div>
+            <div class="topic-title">{{ topic.title }}</div>
+          </div>
+          <svg class="topic-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="lessons">
+          {% for l in topic.lessons.all %}
+            <a class="lesson-item {% if l == lesson %}active{% endif %}" href="{% url 'lesson_detail' l.pk %}">
+              <div class="play-icon">
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+              <span class="lesson-item-title">{{ l.title }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/course_lesson.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}TreinaE — Cadastro{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/register_user.css' %}"/>
+{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Criar conta</div>
+      <div class="card-sub">Preencha os dados abaixo para começar sua jornada.</div>
+    </div>
+
+    <form method="POST" action="{% url 'register_user' %}">
+      {% csrf_token %}
+
+      <div class="field">
+        <label for="full_name">Nome de usuário</label>
+        <div class="input-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <input type="text" id="full_name" name="username" placeholder="Joao Silva" required/>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">E-mail</label>
+        <div class="input-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+          <input type="email" id="email" name="email" placeholder="seu@email.com"/>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="pw1">Senha</label>
+          <div class="input-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="pw1" name="password1" placeholder="••••••••" style="padding-right:2.8rem;" required/>
+            <button class="toggle-pw" type="button" onclick="togglePw('pw1','eye1')" aria-label="Mostrar senha">
+              <svg id="eye1" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pw2">Confirmar senha</label>
+          <div class="input-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="pw2" name="password2" placeholder="••••••••" style="padding-right:2.8rem;" required/>
+            <button class="toggle-pw" type="button" onclick="togglePw('pw2','eye2')" aria-label="Mostrar confirmação de senha">
+              <svg id="eye2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-register" type="submit">Criar conta</button>
+    </form>
+
+    <div class="divider"><span>ou</span></div>
+    <div class="login-link">Já possui cadastro? <a href="{% url 'login' %}">Fazer login</a></div>
+  </div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/register_user.js' %}"></script>
+{% endblock %}
