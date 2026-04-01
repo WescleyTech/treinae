@@ -188,6 +188,15 @@ main {
   display: flex; align-items: center; justify-content: center;
   transition: background .15s, border-color .15s;
 }
+
+.nav-btn.completed {
+  background: rgba(101,123,129,.2);
+  border-color: var(--accent2);
+  color: var(--accent);
+  cursor: default;
+  pointer-events: none;
+}
+
 .lesson-item:hover .play-icon,
 .lesson-item.active .play-icon { background: var(--accent2); border-color: var(--accent2); }
 .lesson-item:hover .play-icon svg,

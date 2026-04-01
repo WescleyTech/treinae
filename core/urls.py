@@ -18,7 +18,7 @@ from django.contrib import admin
 from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
-from training.views import CourseListView, CourseDetailView, LessonDetailView
+from training.views import CourseListView, CourseDetailView, LessonDetailView, mark_lesson_complete
 from account.views import login_view, logout_view, register_view
 
 urlpatterns = [
@@ -29,4 +29,5 @@ urlpatterns = [
     path('courses/', CourseListView.as_view(), name='courses_list'),
     path('course/<int:pk>/', CourseDetailView.as_view(), name='course_detail_view'),
     path('lesson/<int:pk>/', LessonDetailView.as_view(), name='lesson_detail'),
+    path('lesson/<int:pk>/complete/', mark_lesson_complete, name='lesson_complete'),
 ]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

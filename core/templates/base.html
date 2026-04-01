@@ -1,6 +1,7 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,20 +9,40 @@
     <link rel="stylesheet" href="{% static 'base.css' %}">
     {% block extra_css %}{% endblock %}
 </head>
+
 <body>
     <header>
         <div class="logo">Treina<span>E</span></div>
         <div class="user-info">
-            <span class="user-name">Olá, <strong>João Silva</strong></span>
-            <div class="avatar">JS</div>
+            <span class="user-name">Olá, <strong>{{ request.user.get_full_name|default:request.user.username }}</strong></span>
+            <a class="btn-logout" href="{% url 'logout' %}">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                Sair
+            </a>
+
         </div>
     </header>
     <main>
+        {% if messages %}
+        <div class="messages-wrap">
+            {% for message in messages %}
+            <div class="message message-{{ message.tags }}">
+                {{ message }}
+                <button onclick="this.parentElement.remove()">✕</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
         {% block content %}{% endblock %}
     </main>
     <footer>
         <div class="footer-logo">Treina<span>E</span></div>
-        <span class="footer-copy">© 2026 TreinaE. Todos os direitos reservados.</span>
+        <span class="footer-copy">© 2026 TreinaE Desenvolvido por <a href="https://www.linkedin.com/in/wescleyviana/" target="_blank" style="text-decoration: none; color: inherit; "><strong>Wescley Viana</strong></a></span>
         <div class="footer-links">
             <a href="https://www.linkedin.com/in/wescleyviana/" target="_blank">Suporte</a>
             <a href="https://www.linkedin.com/in/wescleyviana/" target="_blank">Política de Privacidade</a>
@@ -30,4 +51,5 @@
     </footer>
     {% block extra_js %}{% endblock %}
 </body>
+
 </html>

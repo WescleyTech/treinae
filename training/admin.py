@@ -1,36 +1,58 @@
 from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin
+from django.contrib.auth.models import User
+from training.models import Course, Topic, Lesson, Attachment, Instructor, Enrollment, LessonProgress
 
-from training.models import Course, Topic, Lesson, Attachment, Instructor
+# Re-registra o User para ter search_fields (necessário para autocomplete)
+admin.site.unregister(User)
+@admin.register(User)
+class CustomUserAdmin(UserAdmin):
+    search_fields = ['username', 'email', 'first_name', 'last_name']
 
-# Register your models here.
 
+@admin.register(Instructor)
 class InstructorAdmin(admin.ModelAdmin):
+    list_display  = ['name']
+    search_fields = ['name']
 
-    list_display = ("name",)
 
+@admin.register(Course)
 class CourseAdmin(admin.ModelAdmin):
+    list_display  = ['title', 'instructor', 'created_at']
+    search_fields = ['title']
+    list_filter   = ['instructor']
 
-    list_display = ('title', 'created_at',)
-    search_fields = ('title',)
 
+@admin.register(Topic)
 class TopicAdmin(admin.ModelAdmin):
+    list_display  = ['title', 'course', 'order', 'created_at']
+    search_fields = ['title']
+    list_filter   = ['course']
 
-    list_display = ('title', 'created_at',)
-    search_fields = ('title',)
 
+@admin.register(Lesson)
 class LessonAdmin(admin.ModelAdmin):
+    list_display  = ['title', 'topic', 'order', 'created_at']
+    search_fields = ['title']
+    list_filter   = ['topic__course']
 
-    list_display = ('title', 'created_at',)
-    search_fields = ('title',)
 
+@admin.register(Attachment)
 class AttachmentAdmin(admin.ModelAdmin):
+    list_display  = ['name', 'lesson', 'created_at']
+    search_fields = ['name']
 
-    list_display = ('name', 'created_at',)
-    search_fields = ('name',)
+
+@admin.register(Enrollment)
+class EnrollmentAdmin(admin.ModelAdmin):
+    list_display        = ['user', 'course', 'enrolled_at']
+    list_filter         = ['course']
+    search_fields       = ['user__username', 'course__title']
+    autocomplete_fields = ['user', 'course']
 
 
-admin.site.register(Course, CourseAdmin)
-admin.site.register(Topic, TopicAdmin)
-admin.site.register(Lesson, LessonAdmin)
-admin.site.register(Attachment, AttachmentAdmin)
-admin.site.register(Instructor, InstructorAdmin)
+@admin.register(LessonProgress)
+class LessonProgressAdmin(admin.ModelAdmin):
+    list_display  = ['user', 'lesson', 'completed_at']
+    list_filter   = ['lesson__topic__course']
+    search_fields = ['user__username', 'lesson__title']
